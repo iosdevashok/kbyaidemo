@@ -6,9 +6,10 @@ plugins {
 }
 
 android {
-    namespace = "com.example.kbyaidemo"
+
+    namespace = "com.kbyai.idcardrecognition"
     compileSdk = flutter.compileSdkVersion
-    ndkVersion = flutter.ndkVersion
+    ndkVersion = "27.0.12077973"
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
@@ -21,10 +22,10 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.kbyaidemo"
+        applicationId = "com.kbyai.idcardrecognition"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
-        minSdk = flutter.minSdkVersion
+        minSdk = 24
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
@@ -37,7 +38,26 @@ android {
             signingConfig = signingConfigs.getByName("debug")
         }
     }
+
+     repositories {
+            flatDir {
+                dirs("libs")
+            }
+        }
 }
+ dependencies {
+    implementation(files("libs/idsdk.aar"))
+    implementation("androidx.xr.scenecore:scenecore:1.0.0-alpha06")
+    val camerax_version = "1.3.4"
+    val lifecycle_version = "2.8.6"
+    implementation("androidx.camera:camera-core:$camerax_version")
+    implementation("androidx.camera:camera-camera2:$camerax_version")
+    implementation("androidx.camera:camera-lifecycle:$camerax_version")
+    implementation("androidx.camera:camera-view:$camerax_version")
+    implementation("androidx.camera:camera-extensions:$camerax_version")
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:$lifecycle_version")
+
+ }
 
 flutter {
     source = "../.."
